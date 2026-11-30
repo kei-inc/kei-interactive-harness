@@ -100,9 +100,11 @@ npx harness doctor           # drift, and what is mine versus managed
 Edit this repo, commit, then release with one command:
 
 ```bash
-npm version <major|minor|patch>   # bumps package.json, rewrites the doc pins, commits "vX.Y.Z", tags it
-git push --follow-tags
+npm run release <major|minor|patch>   # bumps package.json, rewrites the doc pins, commits "vX.Y.Z", tags it, pushes
 ```
+
+That is `npm version` followed by `git push --follow-tags`, refusing to start
+with uncommitted changes.
 
 Never bump `package.json` or tag by hand. `npm version` runs
 `scripts/sync-version.js`, which rewrites every `kei-interactive-harness#vX.Y.Z`

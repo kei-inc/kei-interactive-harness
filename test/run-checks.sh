@@ -108,6 +108,8 @@ printf 'export const x = 1\n' > "$REPO/a.ts"
 expect "clean change: claude hook stays quiet" 0 turn_with '{}' $T --agent claude
 expect "clean change: cursor hook returns {}" 0 turn_with '{"status":"completed","loop_count":0}' $T --agent cursor
 expect_out "cursor quiet output is an empty object" '^\{\}$'
+expect "clean change: antigravity hook returns {}" 0 turn_with '{"terminationReason":"NO_TOOL_CALL"}' $T --agent antigravity
+expect_out "antigravity quiet output is an empty object" '^\{\}$'
 
 REPO="$(new_repo turn-block)"
 printf 'export const run = (s: string) => eval(s)\n' > "$REPO/a.ts"
@@ -122,6 +124,16 @@ expect_out "cursor loop guard returns {}" '^\{\}$'
 expect "cursor ignores aborted turns" 0 turn_with '{"status":"aborted","loop_count":0}' $T --agent cursor
 expect_out "aborted turn returns {}" '^\{\}$'
 expect "plain run exits 1 on a block" 1 $T
+AG='{"cwd":"'"$REPO"'","continuationActive":false,"terminationReason":"NO_TOOL_CALL"}'
+expect "blocked change: antigravity hook exits 0" 0 turn_with "$AG" $T --agent antigravity
+expect_out "antigravity is told to continue" '"decision":"continue","reason":".*eval of a dynamic expression'
+expect "antigravity does not loop" 0 turn_with '{"continuationActive":true}' $T --agent antigravity
+expect_out "antigravity loop guard returns {}" '^\{\}$'
+expect "antigravity ignores turns that ended otherwise" 0 turn_with '{"terminationReason":"ERROR"}' $T --agent antigravity
+expect_out "an abnormal end returns {}" '^\{\}$'
+mkdir -p "$REPO/.agents"
+LAST_OUT="$(cd "$REPO/.agents" && printf '%s' "$AG" | env -u HARNESS_PROJECT_ROOT HARNESS_LIB="$LIB" $T --agent antigravity 2>&1)"
+expect_out "run from .agents/, it checks the workspace named in the payload" '"decision":"continue".*a\.ts:1'
 
 REPO="$(new_repo turn-old)"
 printf 'export const run = (s: string) => eval(s)\n' > "$REPO/old.ts"

@@ -58,15 +58,16 @@ From inside the harness repo, after making changes:
 ```bash
 git add <changed files>
 git commit -m "what changed"
-npm version patch
-git push --follow-tags
+npm run release patch
 ```
 
-`npm version` bumps `package.json`, rewrites every
+`npm run release` runs `npm version`, which bumps `package.json`, rewrites every
 `kei-interactive-harness#vX.Y.Z` pin in the README and this guide to the new
-tag, commits it all as `vX.Y.Z`, and creates the matching tag, in one step. It
-needs a clean working tree, which is why the commit comes first.
-`--follow-tags` sends the tag along with the commit; plain `git push` does not.
+tag, commits it all as `vX.Y.Z`, and creates the matching tag, in one step.
+Then it runs `git push --follow-tags`, which sends the tag along with the
+commit; plain `git push` does not. It needs a clean working tree, which is why
+the commit comes first, and it stops before changing anything if the tree is
+not clean.
 
 Always bump through `npm version`, never by editing `package.json` or tagging by
 hand. `harness doctor` and `harness fleet` read the version from `package.json`,
@@ -77,9 +78,9 @@ Which bump to use:
 
 | Change | Command |
 |---|---|
-| Fixes, wording, false positives | `npm version patch` |
-| New checks, rules, rituals, metrics | `npm version minor` |
-| Anything that would break existing projects on sync | `npm version major` |
+| Fixes, wording, false positives | `npm run release patch` |
+| New checks, rules, rituals, metrics, agents | `npm run release minor` |
+| Anything that would break existing projects on sync | `npm run release major` |
 
 ---
 
