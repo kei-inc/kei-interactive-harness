@@ -32,6 +32,10 @@ Report only what is wrong. For each, one line on the problem and one on the fix.
    changed a file the harness owns, and the next sync will overwrite it. Show the
    edit, and offer to move it where it survives: a `.cursor/rules/90-*.mdc` rule,
    a `.husky/*.local` hook, `.harness/config.sh`, or its own workflow file.
+   Under "Your rules and commands, mirrored": `stale` means a project rule
+   changed since its copies for Claude Code and Antigravity were written, and
+   `orphan` a copy whose source is gone; a sync fixes both. If someone edited
+   a copy rather than its source, move the edit to the source first.
 3. **Unmerged `.harness-new` files.** Git ignores them, so they are easy to
    forget. Offer to merge each into its original.
 4. **Project docs still blank.** Compare `docs/CONTEXT.md` and

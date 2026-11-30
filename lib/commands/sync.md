@@ -43,8 +43,8 @@ harness now manages (an earlier hand-made `/bug` command, say), and the harness
 version is beside it as `<file>.harness-new`. Diff the two. If the project's
 copy is an older version of the same thing, offer to replace it with the
 harness one. If it carries something specific to this project, offer to move
-that part into a project rule (`.cursor/rules/90-*.mdc`, `.claude/rules/90-*.md`)
-and then replace it. Either way delete the `.harness-new` file afterwards, and
+that part into a project rule (`.cursor/rules/90-*.mdc`; sync mirrors it to the
+other agents) and then replace it. Either way delete the `.harness-new` file afterwards, and
 if a project rule now repeats a managed one (the findings rule, say), offer to
 cut it down to what only this project needs.
 

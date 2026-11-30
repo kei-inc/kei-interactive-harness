@@ -84,6 +84,14 @@ quick() {
     git add .harness/ratchet.txt && ok "baseline tightened and staged"
   fi
 
+  # The project's own rules and commands are written once, for Cursor, and
+  # mirrored to the other agents. Refreshed here so a changed rule and its
+  # copies land in the same commit. Not in an ejected copy, which has no CLI.
+  if [ -f "$HARNESS_LIB/../bin/harness.js" ]; then
+    say "Project rules for every agent"
+    node "$HARNESS_LIB/../bin/harness.js" mirror --stage || warn "could not refresh the mirrored rules; run npx harness sync"
+  fi
+
   say "Format and lint on staged files"
   if has_script "lint:staged"; then step "lint:staged"
   elif has_bin npx && [ -f package.json ]; then

@@ -29,7 +29,8 @@ single source of truth possible.
 | **Package** | `node_modules/kei-interactive-harness/lib/` | this repo | updated by npm, never copied |
 | **Managed** | `.cursor/rules`, `.cursor/commands`, `.claude/rules`, `.claude/commands`, `.husky/`, `.github/workflows/` | this repo | regenerated, carries a do-not-edit header |
 | **Shared** | `.cursor/hooks.json`, `.claude/settings.json` | both | the harness owns one entry, the end-of-turn hook; the rest is the project's |
-| **Yours** | `docs/`, `.harness/`, `.cursor/rules/90-*`, `.claude/rules/90-*` | the project | never touched |
+| **Mirrored** | your `.cursor/rules/*.mdc` and `.cursor/commands/*.md`, copied to `.claude/` and `.agents/` | you write the source; the copies are generated | copies refreshed, and at every commit |
+| **Yours** | `docs/`, `.harness/`, `.cursor/rules/90-*`, `.cursor/commands/` without the header | the project | never touched |
 
 All the check logic, the SQL, and the semgrep rules stay in the package and run
 from there. Only the files that have nowhere else to live get written into the
@@ -143,8 +144,15 @@ HARNESS_EXTRA_METRICS='legacy-api|from-old-api
 inline-styles|style=\{\{'
 ```
 
-**Add.** Anything in `.cursor/rules/90-*.mdc` or `.claude/rules/90-*.md` is
-yours, never overwritten, and loaded alongside the managed rules. Same for extra commands. Each
+**Add.** Anything in `.cursor/rules/90-*.mdc` is yours, never overwritten, and
+loaded alongside the managed rules. Same for extra commands in `.cursor/commands/`.
+Write each once, in Cursor's format: sync mirrors it to Claude Code
+(`.claude/rules/`, `.claude/commands/`, with `globs` turned into `paths`) and to
+Antigravity (`.agents/rules/`, `.agents/skills/`), and the pre-commit hook
+refreshes and stages the copies whenever the source changes, so all three
+agents read the same rules. Each copy names its source in its header; edit the
+source, never the copy. A rule only one agent should see goes straight into
+that agent's folder without the header, and is left alone. Each
 managed git hook sources a `.local` sibling if one exists (`.husky/pre-commit.local`,
 `.husky/commit-msg.local`), so commitlint or a custom script lives there and
 survives every sync. Extra CI goes in its own workflow file. This covers most

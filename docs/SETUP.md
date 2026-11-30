@@ -28,7 +28,8 @@ Files land in three tiers:
 | Package logic | `node_modules/kei-interactive-harness/` | updated by reinstalling, never copied |
 | Managed | `.cursor/rules`, `.cursor/commands`, `.claude/rules`, `.claude/commands`, `.husky/`, `.github/workflows/` | regenerated; do not edit |
 | Shared | `.cursor/hooks.json`, `.claude/settings.json` | one harness entry (the end-of-turn hook) is kept current; everything else in the file is yours |
-| Yours | `docs/`, `.harness/`, `.cursor/rules/90-*`, `.claude/rules/90-*`, `.husky/*.local` | never touched |
+| Mirrored | your own `.cursor/rules/*.mdc` and `.cursor/commands/*.md`, copied into `.claude/` and `.agents/` | copies regenerated, and refreshed at every commit; edit the source |
+| Yours | `docs/`, `.harness/`, `.cursor/rules/90-*`, `.husky/*.local` | never touched |
 
 **What is committed and what is not.** The package logic sits in
 `node_modules/` and is never committed. Everything else the harness writes is
