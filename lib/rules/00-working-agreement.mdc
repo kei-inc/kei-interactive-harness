@@ -13,8 +13,11 @@ that rhythm rather than to impose a plan on it.
 
 - Make the smallest change that lets me see the thing working.
 - Do not write planning documents, roadmaps, or phase breakdowns unless asked.
+  `docs/ROADMAP.md` is the one exception: add a line to it when a finding
+  is a feature, as the findings rule says, but never start another plan.
 - Do not refactor code outside the change I requested. Note it in
-  `docs/REPAIR-QUEUE.md` instead.
+  `docs/REPAIR-QUEUE.md` instead, or `docs/BUGS.md` if it's something a
+  person would see behave wrong.
 - Do not add abstraction until three real callers exist.
 - Do not write tests during a spike. We backfill with `/backfill` once the shape
   stops moving.
@@ -32,7 +35,8 @@ The loop has commands: `/status`, `/play`, `/ship`, `/land`, plus `/sync`
 view), `/authtest` (tests proving each endpoint turns away the wrong caller),
 `/offline` (tests proving offline work arrives exactly once), `/perf`
 (Speed Insights, a bundle budget, slow queries), `/monitor` (Sentry error
-monitoring) and `/match` (build to a Figma frame or screenshot). When I ask where things stand, to open, merge, or move work
+monitoring), `/match` (build to a Figma frame or screenshot) and `/bug`,
+`/bugs`, `/fix` (the bug list). When I ask where things stand, to open, merge, or move work
 between branches, to update or check the harness, about debt, or to test
 authorization or offline behaviour, measure performance, or set up error
 monitoring, follow the matching slash command (`.cursor/commands/` in Cursor,

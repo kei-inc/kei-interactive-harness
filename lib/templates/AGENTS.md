@@ -44,7 +44,8 @@ What this means for you:
   click beats a correct abstraction I cannot.
 - **Do not refactor code I did not ask you to touch.** Drive-by cleanups hide the
   diff I am actually trying to read. If you see something worth fixing, put it in
-  `docs/REPAIR-QUEUE.md` and keep going.
+  `docs/REPAIR-QUEUE.md` (or `docs/BUGS.md`, if it's something a person would
+  see behave wrong) and keep going.
 - **Do not add abstraction on speculation.** No config systems, no plugin layers,
   no generic base classes until there are at least three real callers.
 - **Small diffs.** If a change touches more than about six files, stop and tell me
@@ -192,6 +193,16 @@ need a terminal for it. Also only when I invoke them.
 | `/offline` | Map the offline path, agree scenarios, and test that queued work survives and arrives exactly once |
 | `/perf` | Speed Insights for real users, a bundle budget for every build, and a slow-query report |
 | `/monitor` | Sentry in each app: server and browser errors, readable stack traces, no personal data, alerts |
+
+The bug list is `docs/BUGS.md`. Each finding has one home: bugs there, code debt
+in `docs/REPAIR-QUEUE.md`, features and decisions waiting on me in
+`docs/ROADMAP.md`.
+
+| Command | What it does |
+|---|---|
+| `/bug` | Log what I saw to the Inbox, without fixing it, and carry on |
+| `/bugs` | Triage the Inbox into numbered, prioritised entries and list what's open |
+| `/fix` | Fix one bug (a number, or the top of Open), smallest fix, its own commit |
 
 ## Commands
 

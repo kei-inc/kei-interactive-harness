@@ -165,13 +165,15 @@ lib/agents/*.md        subagents: the fresh-context reviewer for /repair and /th
 lib/commands/*.md      the rituals (repair, threat, scale, backfill, preflight) and
                        the branch loop (status, play, ship, land) and upkeep
                        (sync, doctor, debt) and coverage (authtest, offline,
-                       perf, monitor)
+                       perf, monitor) and the bug list (bug, bugs, fix)
 lib/scripts/*.sh       all check logic, runs from node_modules
 lib/sql/*.sql          the row level security audit
 lib/semgrep.yml        curated ruleset
 lib/generated/         husky hooks and CI workflows, thin shims over the CLI
 lib/templates/         written once at init, then owned by the project
   WORKFLOW.md          the development cycle, start to finish
+  BUGS.md, REPAIR-QUEUE.md, ROADMAP.md
+                       the three lists every finding is sorted into
 docs/SETUP.md          install, release, update, troubleshoot (not shipped to projects)
 scripts/               release tooling for this repo (not shipped to projects)
 evals/                 bait-prompt cases, a fixture app and the runner (not shipped)
@@ -246,7 +248,18 @@ handle the judgement around it. The hooks and CI run the checks on their own.
 | `/perf` | Speed Insights, a bundle budget, slow queries |
 | `/monitor` | Sentry error monitoring, verified on a preview |
 | `/match` | build to a Figma frame or screenshot, measured, not eyeballed |
+| `/bug` | log what you saw to `docs/BUGS.md` without fixing it, and carry on |
+| `/bugs` | triage the Inbox into numbered, prioritised entries; list what's open |
+| `/fix` | fix one bug, the smallest fix, in its own commit ending with its number |
 | `/repair` `/threat` `/scale` `/backfill` `/preflight` | the rituals |
+
+Every finding has one home, and the `05-findings` rule says which: something a
+person would see behave wrong in `docs/BUGS.md`, code debt in
+`docs/REPAIR-QUEUE.md`, features and decisions waiting on you in
+`docs/ROADMAP.md`. All three are project-owned templates, so the lists belong
+to the project while the commands and the sorting stay the same everywhere.
+A project with more specific homes (a spec's open questions, a design backlog)
+names them in its own `90-` rule.
 
 The CLI, for terminals, hooks and CI:
 

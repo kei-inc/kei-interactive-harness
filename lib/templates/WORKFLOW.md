@@ -99,6 +99,11 @@ If the agent notices something unrelated worth fixing, it appends a line to
 `docs/REPAIR-QUEUE.md` and keeps going rather than derailing you with a
 refactor you did not ask for.
 
+The same goes for you. Spot the share button wrapping on a phone while you are
+in the middle of something else? `/bug share button wraps at 375` adds a line
+to the Inbox of `docs/BUGS.md` and the agent carries on with what you were
+doing. Nothing gets investigated or fixed until you ask.
+
 The one exception to staying light is a design reference. When the dialog has
 a Figma frame, or you have a screenshot of what it should look like, `/match`
 is the place to sweat the details: it reads the exact values out of the frame,
@@ -242,8 +247,17 @@ actually been tested.
 
 Two habits close the loop.
 
-**Clear the queue.** Glance at `docs/REPAIR-QUEUE.md` between things and take a
-couple of items.
+**Clear the lists.** Between things, `/bugs` turns the Inbox into numbered,
+prioritised entries and says which one it would fix first, and `/fix` takes the
+top one: the smallest fix, in a commit of its own that ends with the bug's
+number. Glance at `docs/REPAIR-QUEUE.md` too and take a couple of items.
+
+Each finding has one home, whether it came from you, the agent, or a review:
+something a person would see behave wrong goes in `docs/BUGS.md`, code debt in
+`docs/REPAIR-QUEUE.md`, a feature not built or a decision waiting on you in
+`docs/ROADMAP.md`. Ask for a code review of one part of the app and then to log
+it, and the agent sorts every finding that way, checks each against the code
+first, and points at anything already written down rather than copying it.
 
 **Push lessons upstream.** When a pass catches the same kind of mistake for the
 third time across your projects, add the check to the harness repo rather than
@@ -295,6 +309,9 @@ The branch loop runs from Cursor chat:
 | `/perf` | once to set up measuring, then when something feels slow |
 | `/monitor` | once per app, before real users: Sentry, verified on a preview |
 | `/match` | you have a Figma frame or a screenshot: build to it, detail by detail |
+| `/bug <what you saw>` | you spot something wrong mid-task: log it, keep going |
+| `/bugs` | between things: triage the Inbox, see what's open |
+| `/fix [B-NNN]` | fix one bug, in its own commit |
 
 The same thing by hand, if you are in a terminal anyway:
 

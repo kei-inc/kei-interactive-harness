@@ -283,6 +283,8 @@ const TEMPLATES = [
   { from: 'templates/INVARIANTS.md', to: 'docs/INVARIANTS.md' },
   { from: 'templates/PLATFORM.md', to: 'docs/PLATFORM.md' },
   { from: 'templates/REPAIR-QUEUE.md', to: 'docs/REPAIR-QUEUE.md' },
+  { from: 'templates/BUGS.md', to: 'docs/BUGS.md' },
+  { from: 'templates/ROADMAP.md', to: 'docs/ROADMAP.md' },
   { from: 'templates/allow-public-env.txt', to: '.harness/allow-public-env.txt' },
   { from: 'templates/rls-allow.txt', to: '.harness/rls-allow.txt' },
   { from: 'templates/gitleaksignore', to: '.gitleaksignore' },

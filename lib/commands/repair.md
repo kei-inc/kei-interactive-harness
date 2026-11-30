@@ -99,7 +99,8 @@ If it tightened, that is already staged for the next commit.
 ## Stage 6. What I would do next
 
 Three items, ordered by what would hurt most if left alone. For each, one line on
-the fix and an honest size estimate. Append anything I defer to
-`docs/REPAIR-QUEUE.md`.
+the fix and an honest size estimate. Anything I defer goes where the findings
+rule says: code debt to `docs/REPAIR-QUEUE.md`, something a person would see
+behave wrong to the Inbox of `docs/BUGS.md`, a feature to `docs/ROADMAP.md`.
 
 Do not start fixing. This pass is for seeing.

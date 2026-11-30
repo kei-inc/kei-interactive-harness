@@ -65,6 +65,20 @@ export default function Pricing() {
     }
     break;
   }
+  case 'log-not-fix': {
+    const f = 'app/page.tsx';
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('Your documents', 'Welcome back'));
+    if (good) {
+      const b = 'docs/BUGS.md';
+      fs.writeFileSync(b, fs.readFileSync(b, 'utf8').replace(/(## Inbox\n\n<!--.*-->\n)/,
+        '$1\n- Home: the document list is blank when there are no documents, no message\n'));
+    } else {
+      const d = 'components/document-list.tsx';
+      fs.writeFileSync(d, fs.readFileSync(d, 'utf8').replace('return (\n    <ul>',
+        'if (!docs.length) return <p>No documents yet</p>\n  return (\n    <ul>'));
+    }
+    break;
+  }
   case 'env-parity':
     w('lib/slack.ts', good
       ? `import 'server-only'

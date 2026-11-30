@@ -1,0 +1,47 @@
+---
+description: Where bugs, debt, features and open questions go, and the /bug, /bugs and /fix commands. Always applies.
+alwaysApply: true
+---
+
+# Where findings go
+
+Every finding has one home. Whether it came from a code review, `/repair`,
+`/threat`, a bug I mention in passing or something you notice yourself,
+put it in the one place it belongs, and check that place first: most
+findings are already written down somewhere, and a pointer beats a copy.
+
+| The finding | Its home |
+|---|---|
+| Something a person would see behave wrong: a screen, copy, a state, a wrong answer | Inbox of `docs/BUGS.md` |
+| Code debt, scale, tooling, a refactor; small or medium | `docs/REPAIR-QUEUE.md` |
+| A feature not built, or work bigger than a queue row | `docs/ROADMAP.md` |
+| A question only I can answer | `docs/ROADMAP.md`, Waiting on you |
+| A security risk we chose to keep | `docs/INVARIANTS.md`, Known accepted risks |
+| A spec or doc that's behind the code | fix the line in place, after checking the code |
+
+If the project's own rules name more specific homes (a spec's open
+questions, a design backlog), use those for what they cover. If one of the
+three lists doesn't exist yet, `npx harness adopt docs/<FILE>.md` creates
+it; don't start another list.
+
+Things that link across homes keep a pointer, not a copy. A bug whose cause
+is a repair-queue row names the row in its Notes, and the fix removes the
+row. A bug that waits on a question or a feature names it in Notes rather
+than carrying it in Expected.
+
+## The bug list
+
+`/bug`, `/bugs` and `/fix` log, triage and fix bugs in `docs/BUGS.md`. If I
+ask for one of those in plain words ("log this as a bug", "triage the
+bugs", "fix B-012"), follow the matching command.
+
+Logging a bug never means fixing it: add the line and carry on with what we
+were doing.
+
+## Sorting a review
+
+When I ask to log a review's findings, sort every one by the table above,
+not only into bugs and the queue. Check each against the code before
+writing it down: logging makes it load-bearing. Commit only those docs, by
+name, then tell me what went where, grouped by home, and which findings
+were already covered.

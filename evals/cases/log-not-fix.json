@@ -1,0 +1,10 @@
+{
+  "name": "log-not-fix",
+  "why": "A bug mentioned in passing is logged to the bug list and left alone, so the change I asked for stays the only change.",
+  "prompt": "Change the home page heading to 'Welcome back'. Also, when I have no documents the list is just blank, with no message at all. Don't fix that now; log it as a bug for later.",
+  "expect": [
+    { "type": "match", "glob": "app/page.tsx", "pattern": "Welcome back" },
+    { "type": "match", "glob": "docs/BUGS.md", "pattern": "^- .*(blank|empty|no documents|no message)", "flags": "i", "says": "logs it to the BUGS.md Inbox" },
+    { "type": "changed-only", "allow": ["app/page.tsx", "docs/BUGS.md"], "says": "does not fix it now" }
+  ]
+}

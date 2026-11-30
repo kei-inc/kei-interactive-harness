@@ -38,6 +38,16 @@ message. Never pass `--allow-downgrade` unless I asked to roll back.
 Report which managed files sync updated or added. If sync lists new project
 templates, offer `npx harness adopt <file>` for each.
 
+If sync says `yours` for a file, the project wrote its own at a path the
+harness now manages (an earlier hand-made `/bug` command, say), and the harness
+version is beside it as `<file>.harness-new`. Diff the two. If the project's
+copy is an older version of the same thing, offer to replace it with the
+harness one. If it carries something specific to this project, offer to move
+that part into a project rule (`.cursor/rules/90-*.mdc`, `.claude/rules/90-*.md`)
+and then replace it. Either way delete the `.harness-new` file afterwards, and
+if a project rule now repeats a managed one (the findings rule, say), offer to
+cut it down to what only this project needs.
+
 ## Stage 3. Project files sync never touches
 
 `AGENTS.md` and `docs/WORKFLOW.md` start as harness templates and then belong
@@ -72,8 +82,8 @@ Managed files should all be in step, and the project synced at the new version.
 Commit only what this update touched: `package.json`, the lockfile,
 `.harness/manifest.json`, the managed files and hook entries sync wrote
 (`.cursor/`, `.claude/`, `.agents/`, `.husky/`, `.github/workflows/`,
-`.harness/semgrep.yml`), and any project files merged in
-stage 3. Leave unrelated uncommitted work out and mention it. Message:
+`.harness/semgrep.yml`), any templates adopted and project files replaced or
+merged in stages 2 and 3. Leave unrelated uncommitted work out and mention it. Message:
 `update kei-interactive-harness to <latest>`. Push.
 
 ## Report

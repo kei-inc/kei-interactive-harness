@@ -114,4 +114,5 @@ This stage is back in the main conversation, after the findings are checked.
 
 Add a regression test for every critical and high finding, so that the hole
 cannot silently reopen. Record anything deferred in `docs/INVARIANTS.md` under
-"Known accepted risks" with a reason.
+"Known accepted risks" with a reason. A medium finding I want fixed later, not
+accepted, goes in `docs/REPAIR-QUEUE.md` like any other debt.
