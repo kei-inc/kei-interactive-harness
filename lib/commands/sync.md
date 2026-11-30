@@ -70,8 +70,9 @@ Managed files should all be in step, and the project synced at the new version.
 ## Stage 5. Commit
 
 Commit only what this update touched: `package.json`, the lockfile,
-`.harness/manifest.json`, the managed files sync wrote (`.cursor/`, `.husky/`,
-`.github/workflows/`, `.harness/semgrep.yml`), and any project files merged in
+`.harness/manifest.json`, the managed files and hook entries sync wrote
+(`.cursor/`, `.claude/`, `.agents/`, `.husky/`, `.github/workflows/`,
+`.harness/semgrep.yml`), and any project files merged in
 stage 3. Leave unrelated uncommitted work out and mention it. Message:
 `update kei-interactive-harness to <latest>`. Push.
 
